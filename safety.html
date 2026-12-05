@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <title>Digital Safety &amp; Tor Guide — CampusShield</title>
+  <meta name="description" content="Practical digital safety guide introducing Tor Browser, Orbot, and Tails, comparing conventional vs. onion access, and explaining what Tor can and cannot protect against.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="poc-banner" role="note" aria-label="Proof-of-concept notice">
+    <div class="container poc-banner-inner">
+      <span class="poc-badge">Educational Guide</span>
+      <span>
+        Technology reduces network metadata exposure, but it is not a guarantee of absolute anonymity. Always assess your personal and physical safety first.
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1E1B4B"/>
+          <path d="M32 10L50 18V31C50 42.6 42.3 52.5 32 55C21.7 52.5 14 42.6 14 31V18L32 10Z" fill="#4C1D95" stroke="#DDD6FE" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="10" stroke="#C4B5FD" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="5" fill="#A78BFA"/>
+        </svg>
+        <span>CampusShield</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-list">
+        Menu
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list" id="primary-nav-list">
+          <li><a class="nav-link" href="index.html">Overview</a></li>
+          <li><a class="nav-link" href="report.html">Simulate Report</a></li>
+          <li><a class="nav-link" href="safety.html" aria-current="page">Digital Safety</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Intro -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Digital Safety &amp; Tor Ecosystem</span>
+        <h1>Understanding Tor tools and their real-world limits</h1>
+        <p class="lead">
+          When reporting sensitive campus incidents, protecting your identity requires understanding how network traffic, personal devices, and written content can expose you. Below is a practical guide to Tor Browser, Orbot, and Tails, grounded in official Tor Project documentation.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tor Tools -->
+    <section class="section section-alt" aria-labelledby="tools-heading">
+      <div class="container">
+        <span class="eyebrow">Core Tools</span>
+        <h2 id="tools-heading">Tor Browser, Orbot, and Tails in campus reporting</h2>
+
+        <div class="grid-3">
+          <article class="card" id="tor-browser">
+            <span class="card-tag">Desktop &amp; Android</span>
+            <h3>Tor Browser</h3>
+            <p>
+              A hardened browser built to route web traffic through the Tor network, resist browser fingerprinting, isolate cookies per site, and clear history automatically when closed.
+            </p>
+            <p>
+              <strong>Why it matters on campus:</strong> Hides which reporting site you visit from campus Wi-Fi administrators and hides your IP address from the destination server. Allows access to <code>.onion</code> services.
+            </p>
+            <p>
+              <strong>Security levels:</strong> Offers <em>Standard</em>, <em>Safer</em>, and <em>Safest</em> (which disables JavaScript on all sites).
+            </p>
+            <p>
+              <a href="https://tb-manual.torproject.org/" target="_blank" rel="noopener noreferrer">Official Tor Browser Manual &nearr;</a>
+            </p>
+          </article>
+
+          <article class="card" id="orbot">
+            <span class="card-tag">Mobile (Android &amp; iOS)</span>
+            <h3>Orbot</h3>
+            <p>
+              A free, open-source app maintained by the Guardian Project that routes traffic from selected mobile apps through the Tor network and supports censorship-circumvention bridges (such as Snowflake and obfs4).
+            </p>
+            <p>
+              <strong>Why it matters on campus:</strong> Most Kenyan university students primarily use smartphones. Orbot helps mobile users bypass campus or ISP blocks and access onion services when using Tor-compatible apps.
+            </p>
+            <p>
+              <strong>Important note:</strong> Routing a standard app through Orbot hides your IP, but it does not stop that app from identifying you if you are signed into a personal account.
+            </p>
+            <p>
+              <a href="https://orbot.app/" target="_blank" rel="noopener noreferrer">Official Orbot Documentation &nearr;</a>
+            </p>
+          </article>
+
+          <article class="card" id="tails">
+            <span class="card-tag">Amnesic Live OS</span>
+            <h3>Tails</h3>
+            <p>
+              A portable operating system that boots from a USB stick into RAM, forces all network connections through Tor, spoofs your network card's MAC address, and leaves no files or browser traces on the computer after shutdown.
+            </p>
+            <p>
+              <strong>Why it matters on campus:</strong> Students often rely on shared library PCs, hostel laptops, or cybercaf&eacute; computers that may be monitored or infected with malware. Tails avoids leaving local traces on the host hard drive.
+            </p>
+            <p>
+              <strong>Includes:</strong> Tor Browser, metadata cleaning tools, and OnionShare out of the box.
+            </p>
+            <p>
+              <a href="https://tails.net/about/index.en.html" target="_blank" rel="noopener noreferrer">Official Tails Documentation &nearr;</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Comparison: Conventional vs Tor vs Onion -->
+    <section class="section" aria-labelledby="comparison-heading">
+      <div class="container">
+        <span class="eyebrow">Network Metadata Comparison</span>
+        <h2 id="comparison-heading">Conventional browser vs. Tor clearnet vs. Onion service</h2>
+        <p class="lead">
+          Select a connection mode below to see what different observers along the network path can see when a student accesses CampusShield.
+        </p>
+
+        <div class="mode-tabs" role="group" aria-label="Choose connection mode to inspect">
+          <button type="button" class="mode-tab" data-mode="conventional" aria-pressed="true">
+            1. Conventional Browser (HTTPS)
+          </button>
+          <button type="button" class="mode-tab" data-mode="torClearnet" aria-pressed="false">
+            2. Tor Browser (Clearnet HTTPS)
+          </button>
+          <button type="button" class="mode-tab" data-mode="torOnion" aria-pressed="false">
+            3. Tor Browser (.onion Service)
+          </button>
+        </div>
+
+        <div class="card" aria-live="polite">
+          <h3 id="mode-heading">Conventional Browser (HTTPS over Campus Wi-Fi or Mobile Data)</h3>
+          <p id="mode-summary">
+            HTTPS encrypts the contents of the page you read or submit, but network metadata remains visible to campus Wi-Fi administrators, your ISP, and the destination server.
+          </p>
+
+          <div class="grid-3">
+            <div class="card-subtle">
+              <h4>Campus Wi-Fi / ISP</h4>
+              <p><span class="pill-exposed" id="obs-wifi-badge">Exposed</span></p>
+              <p id="obs-wifi-detail">Sees your device, exact time of connection, DNS lookup, and the domain name you visited.</p>
+            </div>
+            <div class="card-subtle">
+              <h4>Tor Exit Relay</h4>
+              <p><span class="pill-partial" id="obs-exit-badge">Not applicable</span></p>
+              <p id="obs-exit-detail">Traffic goes directly from your ISP to the hosting server without Tor relays.</p>
+            </div>
+            <div class="card-subtle">
+              <h4>Hosting Server</h4>
+              <p><span class="pill-exposed" id="obs-server-badge">Exposed</span></p>
+              <p id="obs-server-detail">Hosting logs receive your real IP address (or campus NAT IP), timestamp, and browser user-agent.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Summary comparison of conventional HTTPS access versus Tor onion service access</caption>
+            <thead>
+              <tr>
+                <th scope="col">Privacy Dimension</th>
+                <th scope="col">Conventional Browser (HTTPS)</th>
+                <th scope="col">Tor Browser (Clearnet)</th>
+                <th scope="col">Tor Browser (.onion Service)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Public DNS query exposed?</strong></td>
+                <td><span class="pill-exposed">Yes</span> — ISP/campus sees domain lookup.</td>
+                <td><span class="pill-shielded">No</span> — resolved through Tor exit.</td>
+                <td><span class="pill-shielded">No</span> — resolved inside Tor network.</td>
+              </tr>
+              <tr>
+                <td><strong>Real IP visible to server?</strong></td>
+                <td><span class="pill-exposed">Yes</span> — logged by hosting provider.</td>
+                <td><span class="pill-shielded">No</span> — server sees exit relay IP.</td>
+                <td><span class="pill-shielded">No</span> — arrives via localhost only.</td>
+              </tr>
+              <tr>
+                <td><strong>Exit relay involved?</strong></td>
+                <td>Not applicable.</td>
+                <td><span class="pill-partial">Yes</span> — relies on HTTPS for transport security.</td>
+                <td><span class="pill-shielded">No</span> — stays inside Tor end to end.</td>
+              </tr>
+              <tr>
+                <td><strong>Campus sees Tor usage?</strong></td>
+                <td>No (sees destination domain instead).</td>
+                <td><span class="pill-partial">Yes</span> — unless Tor Bridges are enabled.</td>
+                <td><span class="pill-partial">Yes</span> — unless Tor Bridges are enabled.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Tor Can and Cannot Protect Against -->
+    <section class="section section-alt" aria-labelledby="limits-heading">
+      <div class="container">
+        <span class="eyebrow">Honest Security Boundaries</span>
+        <h2 id="limits-heading">What Tor can and cannot protect you against</h2>
+        <p class="lead">
+          Overstating security puts people at risk. Understanding Tor's boundaries is essential before relying on any privacy tool.
+        </p>
+
+        <div class="grid-2">
+          <div class="card-safe">
+            <h3>What Tor helps protect against</h3>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span><strong>Campus Wi-Fi and ISP tracking:</strong> Prevents network operators from seeing which websites or onion services you visit.</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span><strong>Server IP logging:</strong> Prevents the destination web server or hosting provider from learning your real IP address or physical location.</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span><strong>Network-level censorship:</strong> With pluggable transport bridges (e.g., obfs4 or Snowflake), helps bypass blocked domains on restricted networks.</span></li>
+              <li><span class="check-icon" aria-hidden="true">&#10003;</span><span><strong>Cross-site browser fingerprinting:</strong> Tor Browser standardises window sizes and isolates storage per domain.</span></li>
+            </ul>
+          </div>
+
+          <div class="card-danger">
+            <h3>What Tor cannot protect against</h3>
+            <ul class="check-list">
+              <li><span class="warn-icon" aria-hidden="true">&times;</span><span><strong>Self-identifying details in text:</strong> Mentioning your name, student ID, exact class group, or unique private conversations can still identify you.</span></li>
+              <li><span class="warn-icon" aria-hidden="true">&times;</span><span><strong>Compromised devices:</strong> Malware, keyloggers, spyware, or screen-monitoring software on a phone or computer can capture text before Tor encrypts it.</span></li>
+              <li><span class="warn-icon" aria-hidden="true">&times;</span><span><strong>Logging into personal accounts:</strong> Signing into university email, WhatsApp Web, or social media in the same session links your identity to your activity.</span></li>
+              <li><span class="warn-icon" aria-hidden="true">&times;</span><span><strong>Physical observation &amp; timing correlation:</strong> CCTV cameras, shoulder surfing in a crowded lab, or a powerful adversary correlating both ends of traffic remain residual risks.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Resources -->
+    <section class="section" aria-labelledby="resources-heading">
+      <div class="container">
+        <span class="eyebrow">Official Documentation</span>
+        <h2 id="resources-heading">Verified Tor Project &amp; ecosystem resources</h2>
+        <p class="lead">
+          Always download Tor tools exclusively from their official websites and verify digital signatures where provided.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Tor Project &amp; Tor Browser</h3>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true">&rarr;</span><span><a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer">Tor Project Official Website (torproject.org)</a></span></li>
+              <li><span class="check-icon" aria-hidden="true">&rarr;</span><span><a href="https://tb-manual.torproject.org/" target="_blank" rel="noopener noreferrer">Tor Browser User Manual (tb-manual.torproject.org)</a></span></li>
+              <li><span class="check-icon" aria-hidden="true">&rarr;</span><span><a href="https://tb-manual.torproject.org/security-settings/" target="_blank" rel="noopener noreferrer">Tor Browser Security Levels Guide</a></span></li>
+              <li><span class="check-icon" aria-hidden="true">&rarr;</span><span><a href="https://community.torproject.org/onion-services/" target="_blank" rel="noopener noreferrer">Tor Onion Services Documentation</a></span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Mobile, Live OS &amp; Circumvention</h3>
+            <ul class="check-list">
+              <li><span class="check-icon" aria-hidden="true">&rarr;</span><span><a href="https://orbot.app/" target="_blank" rel="noopener noreferrer">Orbot — Tor for Android &amp; iOS (orbot.app)</a></span></li>
+              <li><span class="check-icon" aria-hidden="true">&rarr;</span><span><a href="https://tails.net/" target="_blank" rel="noopener noreferrer">Tails — Portable Amnesic OS (tails.net)</a></span></li>
+              <li><span class="check-icon" aria-hidden="true">&rarr;</span><span><a href="https://tb-manual.torproject.org/circumvention/" target="_blank" rel="noopener noreferrer">Tor Bridges &amp; Censorship Circumvention</a></span></li>
+              <li><span class="check-icon" aria-hidden="true">&rarr;</span><span><a href="https://github.com/Uxer-Janine/campus-shield/blob/main/onion/README.md" target="_blank" rel="noopener noreferrer">CampusShield Local Onion Service Setup Guide</a></span></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="report.html">Try the Simulated Reporting Flow &rarr;</a>
+          <a class="btn btn-secondary" href="index.html">Back to Overview</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>CampusShield</strong>
+          <p>
+            Experimental, privacy-first proof of concept created for the Tor Community Fellowship (2027) application.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="report.html">Simulate Report</a></li>
+          <li><a href="https://github.com/Uxer-Janine/campus-shield" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          <li><a href="https://github.com/Uxer-Janine/campus-shield/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener noreferrer">Threat Model</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span>MIT Licence &bull; Zero cookies &bull; Zero third-party trackers</span>
+        <span>Fictional scenario: Mwangaza University</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

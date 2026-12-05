@@ -1,0 +1,26 @@
+# Tor Onion Service keys & runtime data — NEVER commit private keys
+tor-keys/
+tor-data/
+onion/tor-data/
+onion/torrc
+**/hs_ed25519_secret_key
+**/hs_ed25519_public_key
+**/hostname
+**/authorized_clients/
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+
+# Python & local cache
+__pycache__/
+*.pyc
+.venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

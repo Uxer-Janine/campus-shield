@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <title>Simulate an Incident Report — CampusShield</title>
+  <meta name="description" content="Simulate a privacy-first campus incident report using fictional data. No names, emails, accounts, cookies, or server transmission.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="poc-banner" role="note" aria-label="Proof-of-concept notice">
+    <div class="container poc-banner-inner">
+      <span class="poc-badge">Simulation Mode</span>
+      <span>
+        <strong>No data leaves your browser:</strong> Enter a fictional <em>Mwangaza University</em> incident only. Never enter real names, student numbers, or real allegations.
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1E1B4B"/>
+          <path d="M32 10L50 18V31C50 42.6 42.3 52.5 32 55C21.7 52.5 14 42.6 14 31V18L32 10Z" fill="#4C1D95" stroke="#DDD6FE" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="10" stroke="#C4B5FD" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="5" fill="#A78BFA"/>
+        </svg>
+        <span>CampusShield</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav-list">
+        Menu
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list" id="primary-nav-list">
+          <li><a class="nav-link" href="index.html">Overview</a></li>
+          <li><a class="nav-link" href="report.html" aria-current="page">Simulate Report</a></li>
+          <li><a class="nav-link" href="safety.html">Digital Safety</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <span class="eyebrow">Step-by-Step Simulation</span>
+      <h1>Simulate an anonymous incident report</h1>
+      <p class="lead">
+        No sign-in, name, email, or student ID is requested. On this public demonstration site, submissions are processed entirely in browser memory so zero report data crosses the network.
+      </p>
+
+      <noscript>
+        <div class="alert-box alert-warn" role="status">
+          <strong>JavaScript is currently disabled (for example, Tor Browser "Safest" mode).</strong>
+          <p>
+            On static hosting (GitHub Pages), submitting an HTML form without JavaScript would send form data to a remote server or URL log, violating our zero-transmission privacy rule. When CampusShield is self-hosted via the included Tor Onion Service stack (<code>onion/server.py</code>), submitting this form performs a JavaScript-free <code>POST /simulate-report</code> directly over Tor that immediately discards your fictional text in memory with access logs disabled.
+          </p>
+        </div>
+      </noscript>
+
+      <div class="report-layout">
+        <!-- Main Form Column -->
+        <div>
+          <div class="card" id="report-form-container">
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="load-example-btn">
+                Load fictional Mwangaza University example
+              </button>
+              <button type="button" class="btn btn-ghost" id="clear-form-btn">
+                Clear form
+              </button>
+            </div>
+
+            <div class="alert-box alert-danger hidden" id="form-error-box" role="alert" tabindex="-1">
+              <span id="form-error-text"></span>
+            </div>
+
+            <form id="incident-form" action="/simulate-report" method="post" novalidate>
+              <!-- Step 1: Incident Category -->
+              <fieldset class="form-section">
+                <legend class="form-legend">1. Select an incident category</legend>
+                <span class="form-hint">Choose the category that best reflects your fictional scenario.</span>
+
+                <div class="category-grid">
+                  <div class="category-option">
+                    <input type="radio" id="cat-electoral" name="category" value="electoral-malpractice">
+                    <label class="category-label" for="cat-electoral">
+                      <strong>Electoral Malpractice</strong>
+                      <span>Tampering, obstructed tallying, or irregular voting procedures.</span>
+                    </label>
+                  </div>
+
+                  <div class="category-option">
+                    <input type="radio" id="cat-intimidation" name="category" value="intimidation">
+                    <label class="category-label" for="cat-intimidation">
+                      <strong>Intimidation</strong>
+                      <span>Threats, coercion, or harassment targeting voters or candidates.</span>
+                    </label>
+                  </div>
+
+                  <div class="category-option">
+                    <input type="radio" id="cat-censorship" name="category" value="censorship">
+                    <label class="category-label" for="cat-censorship">
+                      <strong>Censorship</strong>
+                      <span>Silencing student forums, blocking campus notices, or restricting speech.</span>
+                    </label>
+                  </div>
+
+                  <div class="category-option">
+                    <input type="radio" id="cat-retaliation" name="category" value="academic-retaliation">
+                    <label class="category-label" for="cat-retaliation">
+                      <strong>Academic Retaliation</strong>
+                      <span>Threats to grades, exam access, or progression for speaking out.</span>
+                    </label>
+                  </div>
+
+                  <div class="category-option">
+                    <input type="radio" id="cat-violence" name="category" value="violence">
+                    <label class="category-label" for="cat-violence">
+                      <strong>Violence</strong>
+                      <span>Physical assault, campus clashes, or destruction of property.</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Step 2: Optional General Area -->
+              <fieldset class="form-section">
+                <legend class="form-legend">2. General campus area (optional)</legend>
+                <label class="form-hint" for="campus-area">
+                  Keep location broad. Exact room numbers or narrow times can inadvertently identify witnesses.
+                </label>
+                <select class="select-input" id="campus-area" name="campus_area">
+                  <option value="Prefer not to specify">Prefer not to specify (most private)</option>
+                  <option value="Student Centre">Student Centre (Mwangaza University — fictional)</option>
+                  <option value="Academic Block">Academic Block (Mwangaza University — fictional)</option>
+                  <option value="Hostel Area">Hostel Area (Mwangaza University — fictional)</option>
+                  <option value="Online / Campus Forum">Online / Campus Forum (fictional)</option>
+                </select>
+              </fieldset>
+
+              <!-- Step 3: Fictional Incident Description -->
+              <fieldset class="form-section">
+                <legend class="form-legend">3. Describe the fictional incident</legend>
+                <label class="field-label" for="incident-description">Fictional account</label>
+                <span class="form-hint">
+                  Write in plain, neutral language. Avoid real names, student registration numbers, phone numbers, or unique phrasing that could identify you.
+                </span>
+                <textarea
+                  class="textarea-input"
+                  id="incident-description"
+                  name="description"
+                  maxlength="1500"
+                  placeholder="Example: During the fictional Mwangaza University student elections, polling observers were temporarily barred from the tallying hall..."
+                  aria-describedby="char-count privacy-warning-text"
+                ></textarea>
+                <div class="textarea-meta">
+                  <span id="char-count">0 / 1,500 characters</span>
+                  <span>No file uploads accepted (prevents EXIF/document metadata leaks)</span>
+                </div>
+
+                <div class="alert-box alert-warn hidden" id="privacy-warning-box" role="status" aria-live="polite">
+                  <span id="privacy-warning-text"></span>
+                </div>
+              </fieldset>
+
+              <!-- Step 4: Demonstration Confirmation -->
+              <div class="form-section">
+                <label class="checkbox-row" for="fictional-confirm">
+                  <input type="checkbox" id="fictional-confirm" name="fictional_confirm" value="yes">
+                  <span>
+                    I understand this is a <strong>demonstration prototype</strong> and that I am submitting fictional data only. Nothing will be sent to a server or acted upon.
+                  </span>
+                </label>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Complete Simulated Report</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Confirmation Screen (shown after simulated submission) -->
+          <section class="card hidden" id="confirmation-panel" tabindex="-1" aria-live="polite" aria-labelledby="confirmation-heading">
+            <span class="card-tag">Simulation Complete</span>
+            <h2 id="confirmation-heading">Simulated report processed locally</h2>
+            <p>
+              Your fictional incident report completed the demonstration flow without sending data across the network or storing any text on disk.
+            </p>
+
+            <div class="receipt-box">
+              <h3>Ephemeral session summary</h3>
+              <p class="form-hint">
+                This random reference code was generated in browser memory using the Web Crypto API and will vanish when you clear or close this tab.
+              </p>
+              <div class="telemetry-grid">
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Demo Reference</span>
+                  <span class="telemetry-value" id="receipt-id">&mdash;</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Selected Category</span>
+                  <span class="telemetry-value" id="receipt-category">&mdash;</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">General Area</span>
+                  <span class="telemetry-value" id="receipt-area">&mdash;</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Report Text Handling</span>
+                  <span class="telemetry-value" id="receipt-chars">&mdash;</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Network Bytes Sent</span>
+                  <span class="telemetry-value">0 bytes</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">Cookies &amp; Storage Written</span>
+                  <span class="telemetry-value">0 items</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-subtle">
+              <h3>How a production Tor reporting system would continue</h3>
+              <p>
+                In a production whistleblower deployment (such as GlobaLeaks or SecureDrop hosted on a hardened Tor v3 onion service), the submission would be encrypted inside the onion circuit to an independent reviewer's public key and assigned an anonymous one-time receipt passphrase so the reporter could check for follow-up questions later without revealing an email address.
+              </p>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="reset-simulation-btn">
+                Clear Session &amp; Simulate Another Report
+              </button>
+              <a class="btn btn-secondary" href="safety.html">Review Digital Safety Guide</a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Contextual Privacy Sidebar -->
+        <aside class="sidebar-sticky" aria-label="Contextual privacy guidance">
+          <div class="card-safe">
+            <h3 id="contextual-tip-title">Before you write</h3>
+            <p id="contextual-tip-body">
+              Select an incident category to view tailored privacy tips. Never include real names, student numbers, phone numbers, or exact dates in any anonymous report.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Privacy checklist for real-world reporting</h3>
+            <ul class="check-list">
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Use Tor Browser</strong> (ideally on <em>Safer</em> or <em>Safest</em> security level) rather than campus Wi-Fi in a normal browser.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Protect writing style:</strong> Keep sentences concise and neutral to reduce stylometric clues.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Avoid shared/monitored devices:</strong> On public or lab computers, consider booting <a href="safety.html#tails">Tails</a> from a USB drive.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">&#10003;</span>
+                <span><strong>Do not log into personal accounts</strong> in the same browser session used for anonymous reporting.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-subtle">
+            <h3>Verify zero transmission</h3>
+            <p>
+              Open your browser's Developer Tools &rarr; <strong>Network</strong> tab before clicking submit. You can confirm directly that zero outbound requests occur during simulation.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>CampusShield</strong>
+          <p>
+            Experimental, privacy-first proof of concept for the Tor Community Fellowship (2027) application.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="safety.html">Digital Safety</a></li>
+          <li><a href="https://github.com/Uxer-Janine/campus-shield" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+          <li><a href="https://github.com/Uxer-Janine/campus-shield/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener noreferrer">Threat Model</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <span>MIT Licence &bull; Zero cookies &bull; Zero server storage</span>
+        <span>Fictional scenario: Mwangaza University</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
