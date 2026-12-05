@@ -75,9 +75,11 @@ class CampusShieldHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
-        # Restrict served paths strictly to public site files
+        # Restrict served paths strictly to public site files and block traversal
         clean_path = self.path.split("?", 1)[0]
-        allowed_prefixes = ("/", "/index.html", "/report.html", "/safety.html", "/favicon.svg", "/assets/")
+        if ".." in clean_path:
+            self.send_error(404, "Not Found")
+            return
         if not (clean_path in ("/", "/index.html", "/report.html", "/safety.html", "/favicon.svg") or clean_path.startswith("/assets/")):
             self.send_error(404, "Not Found")
             return

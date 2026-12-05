@@ -79,6 +79,7 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   line-height: 1.65;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -155,7 +156,13 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .poc-banner-inner {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 }
 
 .poc-badge {
@@ -500,6 +507,13 @@ table caption {
 }
 
 /* Diagram Box */
+.hero-grid > *,
+.report-layout > *,
+.grid-2 > *,
+.grid-3 > * {
+  min-width: 0;
+}
+
 .diagram-box {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
@@ -507,6 +521,22 @@ table caption {
   padding: 24px;
   margin-top: 24px;
   overflow-x: auto;
+}
+
+.diagram-box svg {
+  width: 100%;
+  height: auto;
+  min-width: 620px;
+}
+
+.form-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
 }
 
 .diagram-caption {
