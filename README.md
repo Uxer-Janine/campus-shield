@@ -6,7 +6,7 @@
 
 A student-centred university election integrity reporting and information prototype exploring digital rights, privacy and internet freedom in Kenya.
 
-[Explore the prototype](https://uxer-janine.github.io/campus-shield/) · [View source code](https://github.com/Uxer-Janine/campus-shield)
+[Explore the prototype](https://uxer-janine.github.io/campus-shield/) 
 
 ## 1. The problem
 
