@@ -1,70 +1,41 @@
-# Testing & Validation Record — CampusShield
+# CampusShield validation
 
-This document records the factual verification steps performed on **CampusShield**. No test results, deployment checks, or user studies have been fabricated; items that could not be executed in the local build environment are explicitly noted below.
+This record covers the current election-focused demonstration. It is not an independent security audit or usability study with students.
 
----
+## Accepted redesigned journeys
 
-## 1. Static Privacy, Security & Code Integrity Audit
+Browser checks covered the following:
 
-Executed across `index.html`, `report.html`, `safety.html`, `assets/css/styles.css`, and `assets/js/app.js`:
+- Landing → safety guide → report form → review → confirmation.
+- Empty-form error summary, identifier blocking, institution withholding, sample evidence preview and Back to edit recovery.
+- Unique demonstration code, explicit copy confirmation and code-based return in the same tab.
+- Simulated reviewer question, empty response error, successful response, Under review status and Exit inbox.
+- Invalid/expired code after reload, public empty-inbox sample and closure without publication.
+- Explore keyword search, combined university/category filters, chronological ordering, no-results recovery and individual story navigation.
+- Article sections separating accounts, fictional corroboration, uncertainty, follow-up and withheld details.
+- Expandable safety topics and official learning resources; keyboard Space to toggle topics.
+- Mobile menu operation, Tab navigation and Escape returning focus to Menu.
 
-| Check | Result | Measured Evidence |
-|---|---|---|
-| Local asset & internal link resolution | **PASS** | `0` broken local `src` or `href` references across all HTML pages |
-| External resource loading (`<script>`, `<img>`, `<link>`, CSS `@import`/URLs) | **PASS** | `0` external resource requests (no external fonts, CDNs, or trackers) |
-| Inline `<script>` tags and inline `style=` attributes (strict CSP readiness) | **PASS** | `0` inline scripts, `0` inline styles — compliant with `Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'` |
-| Browser storage / tracking / network APIs in `assets/js/app.js` | **PASS** | `0` calls to `document.cookie`, `localStorage`, `sessionStorage`, `indexedDB`, `fetch()`, `XMLHttpRequest`, or `navigator.sendBeacon()` |
-| CSS syntax balance (`styles.css`) | **PASS** | Balanced braces (`122` opening, `122` closing; difference `0`) |
+Desktop (1440px), tablet (768px), phone (390px) and small-phone (320px) layouts were reviewed. No horizontal overflow was observed in the checked layouts. Label associations, heading order, visible focus, route/error focus and status feedback were inspected. Calculated palette contrasts: blue/white 7.26:1; charcoal/white 15.43:1; secondary text/white 6.28:1; blue/pale-blue 6.61:1. These checks do not certify every rendered state or WCAG compliance.
 
----
+## Demonstration privacy boundary
 
-## 2. Automated Chromium Functional & Privacy Tests (`assets/js/app.js`)
+Browser network observation returned zero request events around demonstration submission and separately around Send response, without truncation. Initial HTML/module/font/logo loading is separate from those measurements. External resource links are user-initiated navigation.
 
-Executed in headless Google Chrome against `assets/js/app.js` with full DOM fixtures:
+No application storage APIs, cookies, service worker, analytics, reporting fetch/XHR/WebSocket or real file input are used. A generated code was unusable after reload. The code never appeared in a URL. This is not secure erasure or a guarantee about browser/OS traces, clipboard history or hosting metadata.
 
-| # | Test Case | Result | Observed Output |
-|---|---|---|---|
-| 1 | Mobile navigation toggle opens menu & sets `aria-expanded="true"` | **PASS** | State toggled accurately |
-| 2 | Mobile navigation toggle closes menu & sets `aria-expanded="false"` | **PASS** | State toggled accurately |
-| 3 | Selecting an incident category updates contextual privacy sidebar tip | **PASS** | Updated to `Privacy tip: Academic Retaliation` |
-| 4 | Local PII nudge detects email, Kenyan phone (`07...`), and student reg ID | **PASS** | Warning banner displayed locally with all 3 identifier types flagged |
-| 5 | "Load fictional Mwangaza University example" populates valid test data | **PASS** | Category, area, description, and checkbox populated; PII warning cleared |
-| 6 | Submitting simulated report displays Confirmation Screen with Web Crypto ID | **PASS** | Ephemeral ID generated (e.g., `DEMO-DBD7-839C`) |
-| 7 | Submitting simulated report immediately wipes description textarea in memory | **PASS** | Textarea value cleared to `""` |
-| 8 | Submitting simulated report triggers zero network requests | **PASS** | `performance.getEntriesByType("resource")` delta = `0` |
-| 9 | Zero cookies and zero Web Storage written during full workflow | **PASS** | `document.cookie === ""`, `localStorage.length === 0`, `sessionStorage.length === 0` |
-| 10 | "Clear Session & Simulate Another Report" resets UI and clears receipt | **PASS** | Form restored; receipt ID cleared to `—` |
-| 11 | Submitting empty form is blocked with accessible error alert | **PASS** | `#form-error-box` displayed |
-| 12 | Digital Safety connection mode explorer switches to Tor v3 `.onion` mode | **PASS** | `aria-pressed="true"`, exit relay badge updated to `Eliminated` |
+With JavaScript temporarily disabled, no reporting form appeared; an explanation and trusted resources remained available. Script execution was restored afterwards. This was browser emulation, not an actual Tor Browser test.
 
----
+## Current regression checks
 
-## 3. Responsive Layout & Visual Inspection
+- `node tests/model.test.mjs`: validation, length limits, identifier patterns, withholding institution, combined filters, no-results, ordering and uniqueness/format of 500 demonstration codes.
+- `python tests/server_test.py`: seven public pages and security headers; rejected reporting methods; blocked source/checkpoint/traversal paths for GET and HEAD; module/font delivery; no native form in the static fallback.
+- `node --check assets/js/ui.mjs` and `git diff --check`.
 
-Inspected via real headless Chromium captures and viewport measurements:
+The branding/cleanup update changes the supplied logo and project organization only. Both accepted JavaScript modules were compared by SHA-256 before and after cleanup and remained byte-for-byte unchanged. The applicable local preview server moved from the retired onion folder to tools/dev_server.py, and its test import was updated.
 
-- **Desktop (`1440×1050`):** Verified `landing-desktop.png`, `report-desktop.png`, and `safety-desktop.png`. Visual hierarchy, contrast, card alignment, sticky privacy sidebar, and spacing confirmed.
-- **Mobile (`390px` viewport check):** Measured `innerWidth=390`, `scrollWidth=375` on `index.html` — zero page-level horizontal overflow (the architecture SVG scrolls cleanly inside its own `overflow-x: auto` container). Captured unclipped mobile breakpoint screenshot (`landing-mobile.png` at `520×880`, within the `≤ 640px` mobile breakpoint).
-- **Issue caught and resolved during inspection:** Added explicit `.form-toolbar` bottom separation on `report.html`, added `min-width: 0` on grid children and `overflow-wrap: break-word` on `body`, and refined `.poc-banner-inner` wrapping on desktop vs. mobile.
+Current screenshots: [desktop](screenshots/home-desktop.png), [phone](screenshots/home-mobile.png).
 
----
+## Not performed
 
-## 4. Live GitHub Pages Deployment Verification
-
-Verified via HTTP `GET` requests against the live deployed site (`https://uxer-janine.github.io/campus-shield/`):
-
-| URL | HTTP Status | Response Size |
-|---|---|---|
-| `https://uxer-janine.github.io/campus-shield/` | `200 OK` | `15,670` bytes |
-| `https://uxer-janine.github.io/campus-shield/report.html` | `200 OK` | `16,202` bytes |
-| `https://uxer-janine.github.io/campus-shield/safety.html` | `200 OK` | `17,783` bytes |
-| `https://uxer-janine.github.io/campus-shield/assets/css/styles.css` | `200 OK` | `16,744` bytes |
-| `https://uxer-janine.github.io/campus-shield/assets/js/app.js` | `200 OK` | `17,441` bytes |
-| `https://uxer-janine.github.io/campus-shield/favicon.svg` | `200 OK` | `395` bytes |
-
----
-
-## 5. Unexecuted Checks & Local Environment Constraints (Transparent Disclosure)
-
-- **Live Tor v3 Onion Service & Docker Compose runtime:** Neither `tor`, `docker`, nor a local Python 3 runtime were installed on the Windows development machine used to build this prototype, and GitHub Pages is static clearnet hosting that cannot run a Tor daemon. Therefore, `onion/server.py`, `onion/torrc.example`, `onion/nginx.conf`, and `onion/docker-compose.yml` were verified through careful static code review against official Tor Project documentation rather than live runtime execution on this host.
-- **No claims of live `.onion` uptime:** Accordingly, this repository does **not** claim a permanently deployed `.onion` address; instead, it provides complete reproducible setup instructions in [`onion/README.md`](../onion/README.md) so any developer or reviewer with Docker or Tor can start and verify the v3 onion service locally.
+Student usability research, a comprehensive screen-reader study, independent security/adversarial testing, legal assessment, actual Tor/onion operation, production load testing and Kiswahili localization. This prototype must not be used for sensitive real reports. See THREAT_MODEL.md before planning any operational service.
